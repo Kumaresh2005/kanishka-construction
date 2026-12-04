@@ -74,7 +74,7 @@ export default function JobDetails() {
         }}
       />
 
-      <section className="relative bg-brand-navy pt-32 pb-14 md:pt-40 md:pb-20 overflow-hidden">
+      <section className="relative bg-brand-navy pt-24 pb-10 sm:pt-32 sm:pb-14 md:pt-40 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-noise opacity-40" />
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-yellow/10 blur-3xl" />
         <Container className="relative">

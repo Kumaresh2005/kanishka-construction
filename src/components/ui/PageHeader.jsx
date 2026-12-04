@@ -4,7 +4,7 @@ import Breadcrumbs from "./Breadcrumbs";
 
 export default function PageHeader({ title, description, breadcrumbs = [] }) {
   return (
-    <section className="relative bg-brand-navy pt-32 pb-14 md:pt-40 md:pb-20 overflow-hidden">
+    <section className="relative bg-brand-navy pt-24 pb-10 sm:pt-32 sm:pb-14 md:pt-40 md:pb-20 overflow-hidden">
       <div className="absolute inset-0 bg-noise opacity-40" />
       <div
         className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-yellow/10 blur-3xl"
@@ -20,7 +20,7 @@ export default function PageHeader({ title, description, breadcrumbs = [] }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold text-white text-balance"
+          className="mt-3 sm:mt-4 text-2xl sm:text-4xl md:text-5xl font-bold text-white text-balance"
         >
           {title}
         </motion.h1>
@@ -29,7 +29,7 @@ export default function PageHeader({ title, description, breadcrumbs = [] }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-4 max-w-2xl text-white/70 text-base md:text-lg leading-relaxed"
+            className="mt-3 sm:mt-4 max-w-2xl text-white/75 text-sm sm:text-base md:text-lg leading-relaxed"
           >
             {description}
           </motion.p>

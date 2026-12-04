@@ -31,7 +31,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-brand-black text-white">
-      <Container className="py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <Container className="py-10 sm:py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
         <div className="lg:col-span-4 min-w-0">
           <Link to="/" className="flex items-center gap-3 mb-5 group" aria-label="Kanishka Constructions home">
             <img
@@ -147,7 +147,7 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/50 text-center md:text-left">
+        <Container className="py-5 pb-20 sm:pb-6 flex flex-col md:flex-row items-center justify-between gap-2.5 text-xs text-white/50 text-center md:text-left">
           <p>
             &copy; {year} {company.name}. All rights reserved.
           </p>

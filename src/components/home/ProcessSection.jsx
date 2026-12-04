@@ -6,7 +6,7 @@ import { processSteps } from "../../data/company";
 
 export default function ProcessSection() {
   return (
-    <section className="py-16 md:py-24 bg-brand-gray-light">
+    <section className="py-12 md:py-24 bg-brand-gray-light">
       <Container>
         <SectionHeading
           eyebrow="Our Process"
@@ -14,7 +14,7 @@ export default function ProcessSection() {
           description="A proven, transparent six-stage process that keeps every project on time, on budget and to specification."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {processSteps.map((step, idx) => (
             <motion.div
               key={step.id}

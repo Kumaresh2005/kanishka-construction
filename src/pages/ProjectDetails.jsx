@@ -48,7 +48,7 @@ export default function ProjectDetails() {
       />
 
       {/* Hero */}
-      <section className="relative pt-28 pb-14 md:pt-36 md:pb-20 bg-brand-navy overflow-hidden">
+      <section className="relative pt-24 pb-10 sm:pt-28 sm:pb-14 md:pt-36 md:pb-20 bg-brand-navy overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={project.heroImage}

@@ -9,7 +9,7 @@ export default function FeaturedProjects() {
   const featured = getFeaturedProjects();
 
   return (
-    <section id="featured-projects" className="py-16 md:py-24 bg-brand-gray-light">
+    <section id="featured-projects" className="py-12 md:py-24 bg-brand-gray-light">
       <Container>
         <SectionHeading
           eyebrow="Our Portfolio"

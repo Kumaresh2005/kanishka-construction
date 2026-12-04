@@ -34,9 +34,9 @@ function Counter({ value, suffix }) {
 
 export default function Stats() {
   return (
-    <section className="relative py-16 md:py-20 bg-brand-navy overflow-hidden">
+    <section className="relative py-12 md:py-20 bg-brand-navy overflow-hidden">
       <div className="absolute inset-0 bg-noise opacity-30" />
-      <Container className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-6">
+      <Container className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-6">
         {stats.map((stat, idx) => (
           <motion.div
             key={stat.id}
@@ -44,12 +44,12 @@ export default function Stats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: idx * 0.06 }}
-            className="text-center"
+            className="text-center rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-0 sm:bg-transparent sm:border-0"
           >
-            <p className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-yellow mb-1.5">
+            <p className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-brand-yellow mb-1 sm:mb-1.5">
               <Counter value={stat.value} suffix={stat.suffix} />
             </p>
-            <p className="text-xs sm:text-sm text-white/70 font-medium leading-snug">{stat.label}</p>
+            <p className="text-xs sm:text-sm text-white/75 font-medium leading-snug">{stat.label}</p>
           </motion.div>
         ))}
       </Container>

@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 
 export default function ProjectGallery({ images, projectName }) {
   const [activeIndex, setActiveIndex] = useState(null);
+  const touchStartX = useRef(null);
   const isOpen = activeIndex !== null;
 
   const close = useCallback(() => setActiveIndex(null), []);
@@ -39,6 +40,20 @@ export default function ProjectGallery({ images, projectName }) {
     setActiveIndex((i) => (i === images.length - 1 ? 0 : i + 1));
   };
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0) next();
+      else prev();
+    }
+    touchStartX.current = null;
+  };
+
   return (
     <>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
@@ -69,42 +84,74 @@ export default function ProjectGallery({ images, projectName }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-black/92 flex flex-col items-center justify-center p-3 sm:p-4"
             onClick={close}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             role="dialog"
             aria-modal="true"
             aria-label="Project image viewer"
           >
-            <button
-              onClick={close}
-              className="absolute top-5 right-5 text-white/80 hover:text-white h-11 w-11 flex items-center justify-center rounded-full bg-white/10"
-              aria-label="Close gallery"
-            >
-              <X size={22} />
-            </button>
+            <div className="absolute top-4 inset-x-4 flex items-center justify-between">
+              <span className="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-semibold">
+                {activeIndex + 1} / {images.length}
+              </span>
+              <button
+                onClick={close}
+                className="text-white/85 hover:text-white h-10 w-10 flex items-center justify-center rounded-full bg-white/10"
+                aria-label="Close gallery"
+              >
+                <X size={22} />
+              </button>
+            </div>
+
             <button
               onClick={prev}
-              className="absolute left-3 md:left-6 text-white/80 hover:text-white h-11 w-11 flex items-center justify-center rounded-full bg-white/10"
+              className="hidden sm:flex absolute left-4 md:left-6 text-white/80 hover:text-white h-11 w-11 items-center justify-center rounded-full bg-white/10"
               aria-label="Previous image"
             >
               <ChevronLeft size={24} />
             </button>
+
             <motion.img
               key={activeIndex}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               src={images[activeIndex]}
               alt={`${projectName} gallery image ${activeIndex + 1}`}
-              className="max-h-[85vh] max-w-[92vw] rounded-lg object-contain"
+              className="max-h-[76vh] sm:max-h-[85vh] max-w-[94vw] rounded-lg object-contain"
               onClick={(e) => e.stopPropagation()}
             />
+
             <button
               onClick={next}
-              className="absolute right-3 md:right-6 text-white/80 hover:text-white h-11 w-11 flex items-center justify-center rounded-full bg-white/10"
+              className="hidden sm:flex absolute right-4 md:right-6 text-white/80 hover:text-white h-11 w-11 items-center justify-center rounded-full bg-white/10"
               aria-label="Next image"
             >
               <ChevronRight size={24} />
             </button>
+
+            {images.length > 1 && (
+              <div
+                className="flex sm:hidden items-center gap-4 mt-4"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  onClick={prev}
+                  className="text-white h-11 w-11 flex items-center justify-center rounded-full bg-white/15"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  onClick={next}
+                  className="text-white h-11 w-11 flex items-center justify-center rounded-full bg-white/15"
+                  aria-label="Next image"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

@@ -6,16 +6,16 @@ import { whyChooseUs } from "../../data/company";
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-16 md:py-24 bg-white">
+    <section className="py-12 md:py-24 bg-white">
       <Container>
-        <div className="grid lg:grid-cols-5 gap-10 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-16 items-center">
           <div className="lg:col-span-2 min-w-0">
             <SectionHeading
               eyebrow="Why Choose Us"
               title="Built on Trust, Delivered with Precision"
               description="Two decades of construction excellence, backed by a team that treats every project like it's their own."
               align="left"
-              className="mb-8 lg:mb-0 mx-0"
+              className="mb-6 lg:mb-0 mx-0"
             />
             <div className="relative rounded-2xl overflow-hidden shadow-lift aspect-[4/5] hidden lg:block">
               <img
@@ -28,7 +28,7 @@ export default function WhyChooseUs() {
             </div>
           </div>
 
-          <div className="lg:col-span-3 min-w-0 grid sm:grid-cols-2 gap-5">
+          <div className="lg:col-span-3 min-w-0 grid sm:grid-cols-2 gap-4 sm:gap-5">
             {whyChooseUs.map((item, idx) => (
               <motion.div
                 key={item.id}

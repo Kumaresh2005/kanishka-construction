@@ -6,7 +6,7 @@ import { company } from "../../data/company";
 
 export default function FinalCTA() {
   return (
-    <section className="relative py-16 md:py-20 bg-brand-yellow overflow-hidden">
+    <section className="relative py-12 md:py-20 bg-brand-yellow overflow-hidden">
       <div
         className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/20 blur-2xl"
         aria-hidden="true"

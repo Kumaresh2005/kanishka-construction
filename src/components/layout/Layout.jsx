@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import FloatingButtons from "./FloatingButtons";
+import IntroVideoProvider from "../video/IntroVideoProvider";
 
 export default function Layout() {
   const location = useLocation();
@@ -12,13 +13,15 @@ export default function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-      <FloatingButtons />
-    </div>
+    <IntroVideoProvider>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+        <FloatingButtons />
+      </div>
+    </IntroVideoProvider>
   );
 }

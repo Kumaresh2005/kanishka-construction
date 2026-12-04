@@ -17,7 +17,7 @@ export default function FormField({
   fileLabel,
 }) {
   const baseClasses = cn(
-    "w-full rounded-lg border px-4 py-3 text-sm text-brand-ink placeholder:text-brand-gray/70 transition-colors bg-white",
+    "w-full rounded-lg border px-4 py-3 text-base sm:text-sm text-brand-ink placeholder:text-brand-gray/70 transition-colors bg-white",
     "focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-brand-yellow",
     error ? "border-red-400" : "border-black/10"
   );

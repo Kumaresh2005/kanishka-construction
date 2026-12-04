@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, PlayCircle } from "lucide-react";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import { useIntroVideo } from "../video/introVideoContext";
 import { company } from "../../data/company";
 import { services } from "../../data/services";
 import { cn } from "../../utils/helpers";
@@ -22,6 +23,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
+  const { openModal } = useIntroVideo();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -48,7 +50,7 @@ export default function Navbar() {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled || mobileOpen
           ? "bg-white/95 backdrop-blur-md shadow-soft py-2"
-          : "bg-transparent py-4"
+          : "bg-transparent py-3 md:py-4"
       )}
     >
       <Container className="flex items-center justify-between">
@@ -162,17 +164,31 @@ export default function Navbar() {
           </Button>
         </div>
 
-        <button
-          className={cn(
-            "lg:hidden flex items-center justify-center h-10 w-10 rounded-md",
-            scrolled || mobileOpen ? "text-brand-navy" : "text-white"
-          )}
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
+        <div className="lg:hidden flex items-center gap-1.5">
+          <a
+            href={`tel:${company.phoneRaw}`}
+            aria-label="Call Kanishka Constructions"
+            className={cn(
+              "flex items-center justify-center h-9 w-9 rounded-full transition-colors",
+              scrolled || mobileOpen
+                ? "bg-brand-yellow text-brand-navy"
+                : "bg-white/15 text-white border border-white/20"
+            )}
+          >
+            <Phone size={16} />
+          </a>
+          <button
+            className={cn(
+              "flex items-center justify-center h-10 w-10 rounded-md",
+              scrolled || mobileOpen ? "text-brand-navy" : "text-white"
+            )}
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
       </Container>
 
       {/* Mobile nav */}
@@ -183,9 +199,9 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden bg-white border-t border-black/5"
+            className="lg:hidden overflow-y-auto max-h-[calc(100dvh-56px)] bg-white border-t border-black/5"
           >
-            <Container className="py-4 flex flex-col gap-1">
+            <Container className="py-4 pb-6 flex flex-col gap-1">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.to}
@@ -200,7 +216,18 @@ export default function Navbar() {
                   {link.label}
                 </NavLink>
               ))}
-              <div className="flex flex-col gap-3 mt-4">
+              <div className="flex flex-col gap-2.5 mt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openModal();
+                  }}
+                  className="flex items-center justify-center gap-2 text-sm font-semibold text-brand-navy bg-brand-blue-50 border border-brand-blue-light/20 rounded-lg py-3"
+                >
+                  <PlayCircle size={17} className="text-brand-blue-light" />
+                  Watch Company Intro Video
+                </button>
                 <a
                   href={`tel:${company.phoneRaw}`}
                   className="flex items-center justify-center gap-2 text-sm font-semibold text-brand-navy border-2 border-brand-navy rounded-lg py-3"

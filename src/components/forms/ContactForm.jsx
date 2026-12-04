@@ -108,7 +108,7 @@ export default function ContactForm() {
         size="lg"
         icon={submitting ? Loader2 : Send}
         disabled={submitting}
-        className={submitting ? "opacity-80 cursor-wait [&_svg]:animate-spin" : ""}
+        className={submitting ? "opacity-80 cursor-wait [&_svg]:animate-spin w-full sm:w-auto" : "w-full sm:w-auto"}
       >
         {submitting ? "Sending..." : "Send Message"}
       </Button>

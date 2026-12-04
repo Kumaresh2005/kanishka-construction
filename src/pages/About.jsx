@@ -8,8 +8,9 @@ import Stats from "../components/home/Stats";
 import WhyChooseUs from "../components/home/WhyChooseUs";
 import ProcessSection from "../components/home/ProcessSection";
 import Button from "../components/ui/Button";
+import IntroVideoShowcase from "../components/video/IntroVideoShowcase";
 import { company, owner } from "../data/company";
-import { ArrowRight, Phone, Mail, HardHat, ShieldCheck, Flame } from "lucide-react";
+import { ArrowRight, Phone, ShieldCheck, Flame } from "lucide-react";
 
 const values = [
   "Integrity in every commitment we make",
@@ -51,32 +52,29 @@ export default function About() {
       />
 
       {/* Our Story */}
-      <section className="py-16 md:py-24 bg-white">
-        <Container className="grid lg:grid-cols-2 gap-12 items-center">
+      <section className="py-12 md:py-24 bg-white">
+        <Container className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative"
+            className="relative min-w-0"
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-lift aspect-[4/3]">
-              <img
-                src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1000&q=80"
-                alt="Kanishka Constructions office building"
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="hidden sm:flex items-center gap-4 absolute -bottom-8 -right-6 bg-brand-navy/95 backdrop-blur-sm border border-white/10 text-white rounded-2xl p-5 shadow-lift max-w-[260px]">
+            <IntroVideoShowcase variant="light" />
+            <div className="mt-4 flex items-center gap-3.5 bg-brand-navy text-white rounded-2xl p-4 shadow-soft border border-brand-yellow/25">
               <img
                 src="/company_logo.png"
                 alt="Kanishka Constructions Logo"
-                className="h-12 w-12 object-contain shrink-0"
+                className="h-11 w-11 object-contain shrink-0"
               />
               <div>
-                <p className="text-2xl font-extrabold text-brand-yellow leading-tight">{company.yearsExperience}+ Years</p>
-                <p className="text-xs text-white/70 mt-1">Engineering excellence in construction</p>
+                <p className="text-lg sm:text-xl font-extrabold text-brand-yellow leading-tight">
+                  {company.yearsExperience}+ Years of Excellence
+                </p>
+                <p className="text-xs text-white/75 mt-0.5">
+                  Trusted residential, commercial &amp; welding execution in Maharashtra
+                </p>
               </div>
             </div>
           </motion.div>
@@ -117,7 +115,7 @@ export default function About() {
       </section>
 
       {/* Mission / Vision / Values */}
-      <section className="py-16 md:py-24 bg-brand-gray-light">
+      <section className="py-12 md:py-24 bg-brand-gray-light">
         <Container>
           <SectionHeading
             eyebrow="What Drives Us"
@@ -164,7 +162,7 @@ export default function About() {
       <Stats />
 
       {/* Leadership & Founder Spotlight */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-12 md:py-24 bg-white relative overflow-hidden">
         <Container>
           <SectionHeading
             eyebrow="Leadership & Hands-On Expertise"
@@ -172,14 +170,14 @@ export default function About() {
             description="Direct leadership on-site and in the workshop, ensuring every project is delivered to the highest standards."
           />
 
-          <div className="mt-12 bg-gradient-to-br from-brand-navy via-brand-navy to-brand-black text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-lift border border-brand-yellow/30 relative">
+          <div className="mt-8 sm:mt-12 bg-gradient-to-br from-brand-navy via-brand-navy to-brand-black text-white rounded-3xl p-5 sm:p-10 lg:p-12 shadow-lift border border-brand-yellow/30 relative">
             {/* Background ambient lighting */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Owner Portrait */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="relative w-full max-w-sm">
+                <div className="relative w-full max-w-[280px] sm:max-w-sm">
                   <div className="rounded-2xl overflow-hidden shadow-2xl bg-black border-2 border-brand-yellow/40 aspect-[4/5]">
                     <img
                       src={owner.image}

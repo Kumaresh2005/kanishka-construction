@@ -40,14 +40,14 @@ export default function Services() {
       />
 
       {/* Quick nav */}
-      <div className="sticky top-[64px] md:top-[76px] z-30 bg-white/95 backdrop-blur-md border-b border-black/5 shadow-soft">
+      <div className="sticky top-[56px] md:top-[64px] z-30 bg-white/95 backdrop-blur-md border-b border-black/5 shadow-soft">
         <Container>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar py-3">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar py-2.5 sm:py-3">
             {services.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="shrink-0 px-4 py-2 rounded-full text-xs md:text-sm font-semibold text-brand-navy bg-brand-gray-light hover:bg-brand-yellow transition-colors whitespace-nowrap"
+                className="shrink-0 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs md:text-sm font-semibold text-brand-navy bg-brand-gray-light hover:bg-brand-yellow transition-colors whitespace-nowrap"
               >
                 {s.title}
               </a>
@@ -60,11 +60,11 @@ export default function Services() {
         <section
           key={service.id}
           id={service.id}
-          className={`py-16 md:py-20 scroll-mt-32 ${idx % 2 === 0 ? "bg-white" : "bg-brand-gray-light"}`}
+          className={`py-12 md:py-20 scroll-mt-28 ${idx % 2 === 0 ? "bg-white" : "bg-brand-gray-light"}`}
         >
           <Container>
             <div
-              className={`grid lg:grid-cols-2 gap-10 lg:gap-14 items-center ${
+              className={`grid lg:grid-cols-2 gap-8 lg:gap-14 items-center ${
                 idx % 2 !== 0 ? "lg:[&>*:first-child]:order-2" : ""
               }`}
             >
@@ -89,12 +89,12 @@ export default function Services() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-navy text-brand-yellow mb-5">
+                <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-brand-navy text-brand-yellow mb-4 sm:mb-5">
                   <Icon name={service.icon} size={22} />
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-4">{service.title}</h2>
-                <p className="text-brand-gray leading-relaxed mb-6">{service.description}</p>
-                <ul className="grid sm:grid-cols-2 gap-3 mb-8">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-brand-navy mb-3 sm:mb-4">{service.title}</h2>
+                <p className="text-sm sm:text-base text-brand-gray leading-relaxed mb-5 sm:mb-6">{service.description}</p>
+                <ul className="grid sm:grid-cols-2 gap-2.5 sm:gap-3 mb-7 sm:mb-8">
                   {service.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5 text-sm text-brand-ink">
                       <CheckCircle2 size={17} className="text-brand-yellow shrink-0 mt-0.5" />
@@ -102,11 +102,11 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap gap-3">
-                  <Button to="/contact" icon={ArrowRight}>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                  <Button to="/contact" icon={ArrowRight} className="w-full sm:w-auto">
                     Get a Quote
                   </Button>
-                  <Button href={`tel:${company.phoneRaw}`} variant="outline" icon={Phone}>
+                  <Button href={`tel:${company.phoneRaw}`} variant="outline" icon={Phone} className="w-full sm:w-auto">
                     Talk to an Expert
                   </Button>
                 </div>

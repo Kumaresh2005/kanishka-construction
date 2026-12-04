@@ -74,9 +74,9 @@ export default function Contact() {
       />
 
       {/* Contact cards */}
-      <section className="py-14 md:py-20 bg-white">
+      <section className="py-10 sm:py-14 md:py-20 bg-white">
         <Container>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {contactCards.map((card, idx) => {
               const Wrapper = card.href ? "a" : "div";
               return (
@@ -97,21 +97,21 @@ export default function Contact() {
                         }
                       : {})}
                     className={cn(
-                      "group block h-full text-center p-6 rounded-2xl border border-black/5 bg-white shadow-soft transition-all duration-300",
+                      "group block h-full text-center p-4 sm:p-6 rounded-2xl border border-black/5 bg-white shadow-soft transition-all duration-300",
                       card.href && "hover:shadow-lift hover:-translate-y-1"
                     )}
                   >
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-navy text-brand-yellow mb-4 group-hover:bg-brand-yellow group-hover:text-brand-navy transition-colors">
-                      <card.icon size={21} />
+                    <span className="inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-brand-navy text-brand-yellow mb-3 sm:mb-4 group-hover:bg-brand-yellow group-hover:text-brand-navy transition-colors">
+                      <card.icon size={20} />
                     </span>
-                    <h3 className="text-base font-bold text-brand-navy mb-1.5">{card.title}</h3>
+                    <h3 className="text-sm sm:text-base font-bold text-brand-navy mb-1 sm:mb-1.5">{card.title}</h3>
                     {card.lines.map((line) => (
-                      <p key={line} className="text-sm text-brand-gray break-words">
+                      <p key={line} className="text-xs sm:text-sm text-brand-gray break-all sm:break-words">
                         {line}
                       </p>
                     ))}
                     {card.cta && (
-                      <p className="mt-3 text-xs font-semibold text-brand-blue-light">{card.cta}</p>
+                      <p className="mt-2 sm:mt-3 text-xs font-semibold text-brand-blue-light">{card.cta}</p>
                     )}
                   </Wrapper>
                 </motion.div>
@@ -122,7 +122,7 @@ export default function Contact() {
       </section>
 
       {/* Forms + info */}
-      <section className="py-14 md:py-20 bg-brand-gray-light">
+      <section className="py-10 sm:py-14 md:py-20 bg-brand-gray-light">
         <Container>
           <div className="grid lg:grid-cols-5 gap-10">
             {/* Forms */}

@@ -12,30 +12,30 @@ const perks = [
 
 export default function CareersPreview() {
   return (
-    <section className="py-16 md:py-24 bg-brand-navy relative overflow-hidden">
+    <section className="py-12 md:py-24 bg-brand-navy relative overflow-hidden">
       <div className="absolute inset-0 bg-noise opacity-30" />
       <div className="absolute -right-32 top-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-brand-yellow/10 blur-3xl" />
-      <Container className="relative grid lg:grid-cols-2 gap-10 items-center">
+      <Container className="relative grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-block text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-3 px-3 py-1 rounded-full text-brand-yellow bg-white/10">
+          <span className="inline-block text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-3 px-3 py-1 rounded-full text-brand-yellow bg-white/10">
             Join Our Team
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold leading-tight text-white text-balance mb-4">
+          <h2 className="text-2xl sm:text-4xl md:text-[2.75rem] font-bold leading-tight text-white text-balance mb-4">
             Build Your Career With Kanishka
           </h2>
-          <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6 max-w-lg">
+          <p className="text-white/70 text-sm sm:text-base md:text-lg leading-relaxed mb-6 max-w-lg">
             We're always looking for passionate engineers, architects and site professionals
             who want to build landmarks, not just careers. Explore current openings and
             grow with a company that invests in its people.
           </p>
-          <div className="flex flex-wrap gap-4 mb-8">
+          <div className="flex flex-wrap gap-3.5 sm:gap-4 mb-7 sm:mb-8">
             {perks.map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-2 text-white/80 text-sm font-medium">
+              <div key={text} className="flex items-center gap-2 text-white/80 text-xs sm:text-sm font-medium">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
                   <Icon size={15} className="text-brand-yellow" />
                 </span>
@@ -43,7 +43,7 @@ export default function CareersPreview() {
               </div>
             ))}
           </div>
-          <Button to="/careers" size="lg" icon={ArrowRight}>
+          <Button to="/careers" size="lg" icon={ArrowRight} className="w-full sm:w-auto">
             View Open Positions
           </Button>
         </motion.div>
